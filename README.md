@@ -43,9 +43,7 @@ Import the CSS in your main CSS file (e.g., `global.css`):
 
 ## Browser Support
 
-`text-box-trim` is baseline available in **Chrome 133+** and **Safari 18.2+**.
-
-Firefox support is [pending](https://bugzilla.mozilla.org/show_bug.cgi?id=1816038).
+`text-box-trim` works in all major browsers: **Chrome 133+**, **Safari 18.2+** and **Firefox 154+**.
 
 [![Can I use](https://caniuse.bitsofco.de/image/css-text-box-trim.png)](https://caniuse.com/css-text-box-trim)
 
