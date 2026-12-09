@@ -41,6 +41,10 @@ jobs:
       - name: Install dependencies
         if: steps.check.outputs.should_publish == 'true'
         run: pnpm install --frozen-lockfile
+      # Authenticates via npm trusted publishing (OIDC), so there is no token to expire
+      - name: Publish to NPM
+        if: steps.check.outputs.should_publish == 'true'
+        run: npm publish --provenance
       - name: Create GitHub Release
         if: steps.check.outputs.should_publish == 'true'
         env:
@@ -49,8 +53,3 @@ jobs:
           gh release create v${{ steps.check.outputs.version }} \
             --generate-notes \
             --title "v${{ steps.check.outputs.version }}"
-      - name: Publish to NPM
-        if: steps.check.outputs.should_publish == 'true'
-        run: npm publish --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
